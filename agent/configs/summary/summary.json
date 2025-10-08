@@ -1,0 +1,29 @@
+{
+    "name": "summary",
+    "model": "deepseek",
+    "checkpoint_dir": "D:/WorkPlace/github/AIAgent/agent/configs/summary/checkpoints",
+    "description": "总结任务",
+    "terminal_strategy": {
+        "strategys": ["times"],
+        "times":2
+    },
+    "summary_rag_config":{
+        "collection_name": "qwen-wo-stack",
+        "api_key":"pcsk_41kXAW_JQKUhQRJtRoskgcztX4VHxq1unCXsbGqg9VYQj9RfPucsrg11XwTEHF8kuE12TN"
+    },
+    "output_items": [
+        {"name": "任务回顾", "type": "必选项", "desc":"从头到尾描述发生了什么，期间遇到了什么问题，最后结果是什么", "_en":"task-review"},
+        {"name": "工具使用复盘反思", "type": "必选项", "_en":"tool-usage"},
+        {"name": "结构化知识总结", "type": "必选项", "_en":"knowledge-summary"}, 
+        {"name": "给新人的指导", "type": "必选项", "_en":"guidance"}
+    ],
+    "base_model_config":{
+        "anti_breakdown":true,
+        "api_key":"sk-80dd5663b3934be8951edcb2864aa792"
+    },
+    "is_slice":false,
+    "rule": "D:/WorkPlace/github/AIAgent/agent/configs/summary/rule.txt",
+    "path_to_load_checkpoint" :"D:/WorkPlace/github/AIAgent/agent/configs/few-shot-qwen-wo-stack/checkpoints/checkponit_fewshot_analyzer_qwen_2025-10-07_16-00-54.json",
+    "listeners":["out_put_dict_checker", "handle_out_dict_by_user"],
+    "enable_tools": false
+}

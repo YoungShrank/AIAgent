@@ -1,0 +1,27 @@
+{
+    "name": "fewshot_analyzer_qwen",
+    "model": "deepseek",
+    "checkpoint_dir": "D:/WorkPlace/github/AIAgent/agent/configs/fewshot/checkpoints",
+    "description": "持续分析调用链的预置代理",
+    "terminal_strategy": {
+        "strategys": ["stack", "turn"],
+        "max_turns": 100
+    },
+    "output_items": [
+        {"name": "观察到的现象", "type": "必选项"},
+        {"name": "分析", "type": "必选项"},
+        {"name": "推理链", "type": "必选项"}, 
+        {"name": "复盘和改进", "type": "必选项"},
+        {"name": "知识积累", "type": "必选项"},
+        {"name": "后续计划", "type": "必选项"},
+        {"name": "本次调用", "type": "必选项"},
+        {"name": "问题管理命令", "type": "可选项"}
+    ],
+    "rule": "D:/WorkPlace/github/AIAgent/agent/configs/fewshot/rule.txt",
+    "task": "D:/WorkPlace/github/AIAgent/agent/configs/fewshot/task.txt",
+    "tip": "D:/WorkPlace/github/AIAgent/agent/configs/fewshot/tip.txt",
+    "help": "D:/WorkPlace/github/AIAgent/agent/configs/fewshot/help.txt",
+    "path_to_load_checkpoint" :"D:/WorkPlace/github/AIAgent/agent/configs/fewshot/preset_checkpoint_14-22-19_chatter.json",
+    "listeners":["out_put_dict_checker", "problem_stack_handler", "tip_adder", "initial_stack_handler"],
+    "initial_command" : "push 探索任务"
+}

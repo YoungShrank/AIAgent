@@ -1,0 +1,40 @@
+{
+    "name": "fewshot_analyzer_qwen",
+    "model": "deepseek",
+    "checkpoint_dir": "D:/WorkPlace/github/AIAgent/agent/configs/few-shot-qwen-wo-stack/checkpoints",
+    "description": "完成任务",
+    "terminal_strategy": {
+        "strategys": ["turn"],
+        "max_turns": 100
+    },
+    "aitoolkit":{
+        "rag_config":{
+            "collection_name": "qwen-wo-stack",
+            "api_key":"pcsk_41kXAW_JQKUhQRJtRoskgcztX4VHxq1unCXsbGqg9VYQj9RfPucsrg11XwTEHF8kuE12TN"
+        },
+        "max_content_length":{
+            "/toolkit/query_rag": 3200,
+            "other": 1000
+        } 
+    },
+    "base_model_config":{
+        "path_to_load_checkpoint" :"D:/WorkPlace/github/AIAgent/agent/configs/few-shot-qwen-wo-stack/preset_checkpoint_14-22-19_chatter.json",
+        "anti_breakdown":true,
+        "api_key":"sk-80dd5663b3934be8951edcb2864aa792"
+    },
+    "output_items": [
+        {"name": "观察到的现象", "type": "必选项","desc":"忠实记录观察到的现象。1.避免加入主观的假设"},
+        {"name": "分析", "type": "必选项","desc":"深入思考分析."},
+        {"name": "推理链", "type": "必选项","desc":"使用三段论进行推理，考虑多种可能性。1.应该基于事实2.避免过高置信度3.注意交叉验证"}, 
+        {"name": "复盘和改进", "type": "必选项","desc":"方法论上的、工具使用上、效率上的复盘和改进"},
+        {"name": "知识积累", "type": "必选项","desc":"结构化(如md或json等)，层次化(从大体到细节)总结知识。1.避免未加验证的结论2.避免泛泛而谈的不具实用价值的结论"},
+        {"name": "后续计划", "type": "必选项","desc":"后续计划"},
+        {"name": "本次调用", "type": "必选项", "desc":"工具调用。1.请使用适当的工具2.注意格式"}
+    ],
+    "rule": "D:/WorkPlace/github/AIAgent/agent/configs/few-shot-qwen-wo-stack/rule.txt",
+    "task": "D:/WorkPlace/github/AIAgent/agent/configs/few-shot-qwen-wo-stack/tasks/module/context.txt",
+    "tip": "D:/WorkPlace/github/AIAgent/agent/configs/few-shot-qwen-wo-stack/tip.txt",
+    "help": "D:/WorkPlace/github/AIAgent/agent/configs/few-shot-qwen-wo-stack/help.txt",
+    "path_to_load_checkpoint" :"D:/WorkPlace/github/AIAgent/agent/configs/few-shot-qwen-wo-stack/preset_checkpoint_14-22-19_chatter.json",
+    "listeners":["out_put_dict_checker","handle_out_dict_by_funcall", "tip_adder"]
+}

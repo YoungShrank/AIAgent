@@ -1,0 +1,19 @@
+1. 工具的调用格式为:
+TOOLKIT_START{"api": "路由", "body": 参数}TOOLKIT_END
+如 ### 本次调用 TOOLKIT_START{"api": "/toolkit/list_directory", "body": {"path": "D:/"}}TOOLKIT_END
+1.1 只要你的回答包含TOOLKIT_START和TOOLKIT_END，就会被认为是工具调用 
+1.2.每次只能调用一个工具
+1.3. 过长的返回结果会截断。
+1.4.建议前2次调用query_rag工具，获取新手指南，学习前人在多次实践中总结出来的方法论，以复用。
+2. 问题管理命令格式
+push <Q1> &&& ...<Qn> 或者 pop  或者 nop (一次只能执行一条命令)
+如 ###  问题管理命令 nop
+命令解释
+if cmd.startswith("push"):
+    problems = cmd[4:].strip().split("&&&")
+    for p in problems:
+          stack.push(p.strip())
+elif cmd == "pop": # 
+    stack.pop()
+elif cmd == "nop": # 无操作
+    pass
