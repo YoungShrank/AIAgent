@@ -34,3 +34,17 @@
 与文件系统交互的接口 格式统一（统一输入dict,输出str），描述清晰（参数，返回）
 3. 交互记录 ：建议在调用层添加操作日志记录，用于后续的强化学习：
 
+
+## workflow
+1. download repo to local
+`git clone https://github.com/YoungShrank/AIAgent.git`
+2. cd into repo
+3. install requirements
+4. config the `agent\configs\<agent-type>\xxx.json`
+   the agent type can be `summary`, `few-shot-qwen-wo-stack`.
+   - `summary`: summary an agent exploration experience
+   - `few-shot-qwen-wo-stack`: let the agent excute a task (primarily to explore a software source project)
+5. run the agent
+   `python agent/ai_agents.py --agent <agent-type> `
+6. view the result
+   the process is recorded in `agent\configs\<agent-type>\checkpoints` by default, you can set the checkpoint path in the config file.
