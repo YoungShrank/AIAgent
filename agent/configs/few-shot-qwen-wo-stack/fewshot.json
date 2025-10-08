@@ -10,7 +10,7 @@
     "aitoolkit":{
         "rag_config":{
             "collection_name": "qwen-wo-stack",
-            "api_key":"pcsk_41kXAW_JQKUhQRJtRoskgcztX4VHxq1unCXsbGqg9VYQj9RfPucsrg11XwTEHF8kuE12TN"
+            "api_key":""
         },
         "max_content_length":{
             "/toolkit/query_rag": 3200,
@@ -20,7 +20,7 @@
     "base_model_config":{
         "path_to_load_checkpoint" :"D:/WorkPlace/github/AIAgent/agent/configs/few-shot-qwen-wo-stack/preset_checkpoint_14-22-19_chatter.json",
         "anti_breakdown":true,
-        "api_key":"sk-80dd5663b3934be8951edcb2864aa792"
+        "api_key":""
     },
     "output_items": [
         {"name": "观察到的现象", "type": "必选项","desc":"忠实记录观察到的现象。1.避免加入主观的假设"},

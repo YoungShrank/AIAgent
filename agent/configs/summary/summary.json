@@ -9,7 +9,7 @@
     },
     "summary_rag_config":{
         "collection_name": "qwen-wo-stack",
-        "api_key":"pcsk_41kXAW_JQKUhQRJtRoskgcztX4VHxq1unCXsbGqg9VYQj9RfPucsrg11XwTEHF8kuE12TN"
+        "api_key":""
     },
     "output_items": [
         {"name": "任务回顾", "type": "必选项", "desc":"从头到尾描述发生了什么，期间遇到了什么问题，最后结果是什么", "_en":"task-review"},
@@ -19,7 +19,7 @@
     ],
     "base_model_config":{
         "anti_breakdown":true,
-        "api_key":"sk-80dd5663b3934be8951edcb2864aa792"
+        "api_key":""
     },
     "is_slice":false,
     "rule": "D:/WorkPlace/github/AIAgent/agent/configs/summary/rule.txt",
